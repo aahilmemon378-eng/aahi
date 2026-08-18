@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProxiQ Tech AI | Intelligent AI Solutions, Automation &amp; Next-Gen Technology</title>
+<meta name="description" content="ProxiQ Tech AI delivers intelligent AI solutions, automation, AI chatbots, AI agents and generative AI to help businesses work smarter and grow faster.">
+<meta name="keywords" content="ProxiQ Tech AI, AI Solutions, AI Automation, AI Company, AI Development, AI Chatbot Development, AI Agents, Generative AI Solutions">
+<meta property="og:title" content="ProxiQ Tech AI — Build Smarter. Automate Faster. Grow with AI.">
+<meta property="og:description" content="Intelligent AI solutions, automation and next-generation technology for modern businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --bg-0:#05060b;
+  --bg-1:#0a0d18;
+  --bg-2:#0e1220;
+  --glass:rgba(255,255,255,0.045);
+  --glass-strong:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.09);
+  --border-strong:rgba(255,255,255,0.16);
+  --blue:#3e7bfa;
+  --violet:#8b5cf6;
+  --cyan:#22d3ee;
+  --text-1:#f3f5fb;
+  --text-2:#a8adc2;
+  --text-3:#666c85;
+  --grad-main:linear-gradient(115deg,#3e7bfa 0%,#8b5cf6 55%,#22d3ee 100%);
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg-0);
+  color:var(--text-1);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  position:relative;
+  line-height:1.6;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:64px 64px;
+  pointer-events:none;
+  z-index:0;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
+}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-0.02em;}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--cyan);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:18px;
+}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.15;margin-bottom:16px;}
+.section-head p{color:var(--text-2);font-size:16px;}
+.grad-text{
+  background:var(--grad-main);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+section{position:relative;z-index:1;padding:120px 0;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 28px;border-radius:12px;font-weight:500;font-size:15px;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+  white-space:nowrap;
+}
+.btn-primary{
+  background:var(--grad-main);
+  color:#04050a;
+  font-weight:600;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 10px 30px -8px rgba(139,92,246,0.55);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,0.12), 0 16px 40px -8px rgba(139,92,246,0.7);}
+.btn-ghost{
+  background:var(--glass);
+  border:1px solid var(--border);
+  color:var(--text-1);
+  backdrop-filter:blur(12px);
+}
+.btn-ghost:hover{border-color:var(--border-strong);background:var(--glass-strong);transform:translateY(-2px);}
+.btn-sm{padding:10px 20px;font-size:14px;border-radius:10px;}
+.btn-block{width:100%;}
+
+/* ---------- Navbar ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 0;
+  transition:background .3s ease, border-color .3s ease, padding .3s ease;
+  border-bottom:1px solid transparent;
+}
+header.scrolled{
+  background:rgba(5,6,11,0.72);
+  backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--border);
+  padding:14px 0;
+}
+nav{display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.01em;}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:var(--grad-main);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.logo-mark::after{
+  content:'';position:absolute;inset:0;border-radius:9px;
+  box-shadow:0 0 18px 2px rgba(139,92,246,0.6);
+}
+.logo-mark svg{width:18px;height:18px;position:relative;z-index:1;}
+.nav-links{display:flex;align-items:center;gap:36px;}
+.nav-links a{font-size:14.5px;color:var(--text-2);transition:color .2s ease;position:relative;}
+.nav-links a:hover{color:var(--text-1);}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--cyan);transition:width .25s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-actions{display:flex;align-items:center;gap:14px;}
+.burger{display:none;width:38px;height:38px;align-items:center;justify-content:center;border-radius:9px;border:1px solid var(--border);background:var(--glass);font-size:16px;}
+.mobile-menu{
+  position:fixed;top:0;right:0;bottom:0;width:78%;max-width:340px;
+  background:rgba(8,10,18,0.98);backdrop-filter:blur(20px);
+  border-left:1px solid var(--border);
+  z-index:200;padding:100px 32px 40px;
+  display:flex;flex-direction:column;gap:26px;
+  transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu a{font-size:17px;font-weight:500;}
+.menu-close{position:absolute;top:26px;right:28px;font-size:20px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:9px;}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:199;opacity:0;pointer-events:none;transition:opacity .3s ease;}
+.scrim.open{opacity:1;pointer-events:auto;}
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding-top:140px;padding-bottom:80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:-10%;right:-10%;width:60%;height:80%;
+  background:radial-gradient(circle, rgba(139,92,246,0.25), rgba(62,123,250,0.08) 45%, transparent 70%);
+  filter:blur(40px);
+  pointer-events:none;
+  animation:float-glow 12s ease-in-out infinite;
+}
+@keyframes float-glow{0%,100%{transform:translate(0,0);}50%{transform:translate(-30px,30px);}}
+.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:60px;align-items:center;}
+.hero-copy h1{
+  font-size:clamp(38px,5.2vw,64px);
+  line-height:1.07;
+  margin-bottom:24px;
+}
+.hero-copy p.sub{font-size:17px;color:var(--text-2);max-width:520px;margin-bottom:36px;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;}
+.hero-stats div{border-left:1px solid var(--border);padding-left:16px;}
+.hero-stats .num{font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--text-1);}
+.hero-stats .lbl{font-size:12.5px;color:var(--text-3);margin-top:2px;}
+
+/* Signature: neural orb */
+.orb-wrap{position:relative;display:flex;align-items:center;justify-content:center;height:520px;}
+.orb-wrap svg{width:100%;height:100%;max-width:520px;}
+.orb-core{filter:drop-shadow(0 0 30px rgba(139,92,246,0.55));}
+.orb-node{animation:pulse-node 3.2s ease-in-out infinite;}
+.orb-node.d2{animation-delay:.4s;}
+.orb-node.d3{animation-delay:.8s;}
+.orb-node.d4{animation-delay:1.2s;}
+.orb-node.d5{animation-delay:1.6s;}
+.orb-node.d6{animation-delay:2s;}
+@keyframes pulse-node{0%,100%{opacity:.55;r:3;}50%{opacity:1;r:5;}}
+.orb-line{stroke-dasharray:4 4;animation:dash-move 8s linear infinite;}
+@keyframes dash-move{to{stroke-dashoffset:-200;}}
+.orb-ring{animation:spin-ring 40s linear infinite;transform-origin:260px 260px;}
+.orb-ring.rev{animation-direction:reverse;animation-duration:60s;}
+@keyframes spin-ring{to{transform:rotate(360deg);}}
+
+/* ---------- Glass card base ---------- */
+.glass-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:18px;
+  backdrop-filter:blur(14px);
+  transition:transform .35s cubic-bezier(.16,1,.3,1), border-color .35s ease, background .35s ease, box-shadow .35s ease;
+}
+.glass-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--border-strong);
+  background:var(--glass-strong);
+  box-shadow:0 20px 50px -20px rgba(62,123,250,0.35);
+}
+
+/* ---------- Solutions grid ---------- */
+.solutions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.sol-card{padding:32px 28px;}
+.sol-icon{
+  width:52px;height:52px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg, rgba(62,123,250,0.18), rgba(139,92,246,0.18));
+  border:1px solid var(--border);
+  margin-bottom:22px;font-size:20px;
+  color:var(--cyan);
+}
+.sol-card h3{font-size:19px;margin-bottom:10px;}
+.sol-card p{color:var(--text-2);font-size:14.5px;margin-bottom:16px;}
+.sol-card ul li{font-size:13.5px;color:var(--text-2);display:flex;gap:8px;margin-bottom:7px;}
+.sol-card ul li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--cyan);margin-top:7px;flex-shrink:0;}
+
+/* ---------- Why us features ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.feat-card{padding:28px 26px;display:flex;gap:16px;align-items:flex-start;}
+.feat-icon{width:42px;height:42px;flex-shrink:0;border-radius:11px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--blue);}
+.feat-card h4{font-size:16px;margin-bottom:6px;}
+.feat-card p{font-size:13.5px;color:var(--text-2);}
+
+/* ---------- Tech section ---------- */
+.tech-strip{
+  padding:56px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+}
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.tech-chip{
+  display:flex;align-items:center;gap:12px;
+  padding:18px 20px;border-radius:13px;
+  background:var(--glass);border:1px solid var(--border);
+  font-size:14px;font-weight:500;
+  transition:border-color .3s ease, transform .3s ease;
+}
+.tech-chip:hover{border-color:var(--cyan);transform:translateY(-3px);}
+.tech-chip i{color:var(--cyan);font-size:16px;width:20px;text-align:center;}
+
+/* ---------- Industries ---------- */
+.industries-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.ind-card{
+  padding:30px 20px;text-align:center;
+  border-radius:16px;
+}
+.ind-card i{font-size:26px;color:var(--violet);margin-bottom:14px;}
+.ind-card h4{font-size:15px;font-weight:500;}
+
+/* ---------- Projects ---------- */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.proj-card{overflow:hidden;padding:0;}
+.proj-media{
+  height:190px;position:relative;
+  background:linear-gradient(135deg, rgba(62,123,250,0.35), rgba(139,92,246,0.35));
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.proj-media::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+.proj-media i{font-size:42px;color:rgba(255,255,255,0.9);position:relative;z-index:1;}
+.proj-body{padding:26px 26px 28px;}
+.proj-tag{font-family:var(--font-mono);font-size:11px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;display:block;}
+.proj-body h3{font-size:18px;margin-bottom:8px;}
+.proj-body p{font-size:13.5px;color:var(--text-2);margin-bottom:16px;}
+.proj-stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.proj-stack span{font-size:11.5px;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text-2);}
+.proj-link{font-size:13.5px;font-weight:500;color:var(--text-1);display:inline-flex;align-items:center;gap:6px;}
+.proj-link i{font-size:11px;transition:transform .2s ease;}
+.proj-link:hover i{transform:translateX(3px);}
+
+/* ---------- Pricing ---------- */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;}
+.price-card{padding:36px 30px;display:flex;flex-direction:column;position:relative;}
+.price-card.featured{border:1px solid rgba(139,92,246,0.5);background:linear-gradient(180deg, rgba(139,92,246,0.09), rgba(255,255,255,0.03));}
+.price-badge{
+  position:absolute;top:-13px;left:30px;
+  background:var(--grad-main);color:#04050a;
+  font-size:11.5px;font-weight:700;letter-spacing:.03em;
+  padding:5px 14px;border-radius:20px;
+}
+.price-card h3{font-size:15px;color:var(--text-2);font-weight:500;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em;font-family:var(--font-mono);}
+.price-amt{font-family:var(--font-display);font-size:38px;font-weight:600;margin-bottom:4px;}
+.price-amt span{font-size:14px;color:var(--text-3);font-weight:400;}
+.price-desc{font-size:13.5px;color:var(--text-2);margin-bottom:26px;}
+.price-card ul{margin-bottom:30px;flex-grow:1;}
+.price-card ul li{font-size:14px;color:var(--text-2);display:flex;gap:10px;margin-bottom:13px;align-items:flex-start;}
+.price-card ul li i{color:var(--cyan);font-size:13px;margin-top:3px;}
+
+/* ---------- Stats ---------- */
+.stats-band{
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:70px 0;
+}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+.stat-num{font-family:var(--font-display);font-size:clamp(34px,4.5vw,52px);font-weight:700;}
+.stat-lbl{font-size:13.5px;color:var(--text-2);margin-top:8px;letter-spacing:.02em;}
+
+/* ---------- Testimonials ---------- */
+.testi-wrap{position:relative;max-width:760px;margin:0 auto;}
+.testi-slide{padding:44px 46px;text-align:center;display:none;}
+.testi-slide.active{display:block;}
+.testi-stars{color:#f5b656;font-size:14px;margin-bottom:20px;letter-spacing:3px;}
+.testi-quote{font-family:var(--font-display);font-size:19px;line-height:1.55;font-weight:500;color:var(--text-1);margin-bottom:26px;}
+.testi-person{display:flex;align-items:center;justify-content:center;gap:14px;}
+.testi-avatar{width:46px;height:46px;border-radius:50%;background:var(--grad-main);display:flex;align-items:center;justify-content:center;font-weight:600;font-family:var(--font-display);color:#04050a;font-size:15px;}
+.testi-name{font-size:14.5px;font-weight:500;}
+.testi-role{font-size:12.5px;color:var(--text-3);}
+.testi-nav{display:flex;justify-content:center;gap:10px;margin-top:28px;}
+.testi-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.18);transition:background .3s ease, transform .3s ease;}
+.testi-dot.active{background:var(--cyan);transform:scale(1.3);}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:flex-start;}
+.contact-form{padding:38px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12.5px;color:var(--text-2);margin-bottom:7px;font-weight:500;}
+.field input, .field select, .field textarea{
+  width:100%;padding:12px 14px;border-radius:10px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  color:var(--text-1);font-size:14px;font-family:inherit;
+  transition:border-color .25s ease, background .25s ease;
+}
+.field select option{background:#0e1220;color:var(--text-1);}
+.field input:focus, .field select:focus, .field textarea:focus{outline:none;border-color:var(--cyan);background:rgba(255,255,255,0.05);}
+.field textarea{resize:vertical;min-height:100px;}
+.form-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;}
+.contact-info{padding:38px;}
+.contact-info h3{font-size:20px;margin-bottom:22px;}
+.info-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px;}
+.info-icon{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;color:var(--cyan);flex-shrink:0;font-size:15px;}
+.info-row h5{font-size:14px;margin-bottom:3px;}
+.info-row p{font-size:13.5px;color:var(--text-2);}
+.social-row{display:flex;gap:12px;margin-top:26px;}
+.social-row a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .25s ease;}
+.social-row a:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px);}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--border);padding:56px 0 28px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+.footer-brand p{color:var(--text-2);font-size:13.5px;margin-top:14px;max-width:280px;}
+.footer-col h5{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:16px;font-family:var(--font-mono);font-weight:500;}
+.footer-col a{display:block;font-size:14px;color:var(--text-2);margin-bottom:11px;transition:color .2s ease;}
+.footer-col a:hover{color:var(--text-1);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;border-top:1px solid var(--border);font-size:13px;color:var(--text-3);flex-wrap:wrap;gap:12px;}
+
+/* ---------- Sticky WhatsApp ---------- */
+.sticky-wa{
+  position:fixed;bottom:26px;right:26px;z-index:150;
+  width:56px;height:56px;border-radius:50%;
+  background:var(--grad-main);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;color:#04050a;
+  box-shadow:0 10px 30px -6px rgba(139,92,246,0.6);
+  animation:float-btn 3s ease-in-out infinite;
+}
+@keyframes float-btn{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+/* ---------- Counters helper ---------- */
+[data-count]{font-variant-numeric:tabular-nums;}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .orb-wrap{height:380px;order:-1;}
+  .solutions-grid, .feat-grid, .projects-grid, .pricing-grid{grid-template-columns:repeat(2,1fr);}
+  .tech-grid, .industries-grid{grid-template-columns:repeat(3,1fr);}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:760px){
+  .nav-links, .nav-actions .btn-ghost{display:none;}
+  .burger{display:flex;}
+  section{padding:80px 0;}
+  .solutions-grid, .feat-grid, .projects-grid, .pricing-grid, .stats-grid, .tech-grid, .industries-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-stats{gap:22px;}
+  .wrap{padding:0 20px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="site-header">
+  <div class="wrap">
+    <nav>
+      <a href="#home" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4z" fill="#04050a"/></svg>
+        </span>
+        ProxiQ Tech AI
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#solutions">AI Solutions</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-ghost btn-sm" style="display:none" id="hidden-spacer"></a>
+        <a href="#contact" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="burger" id="burgerBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="menu-close" id="menuClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#solutions">AI Solutions</a>
+  <a href="#services">Services</a>
+  <a href="#projects">Projects</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-primary btn-block" style="margin-top:12px;">Get Started</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Next-generation AI technology</div>
+      <h1>Build Smarter. Automate Faster. <span class="grad-text">Grow with AI.</span></h1>
+      <p class="sub">ProxiQ Tech AI delivers intelligent AI solutions, automation and next-generation technology to help businesses work smarter and grow faster.</p>
+      <div class="hero-actions">
+        <a href="#solutions" class="btn btn-primary">Explore AI Solutions <i class="fa-solid fa-arrow-right" style="font-size:13px"></i></a>
+        <a href="#contact" class="btn btn-ghost">Contact Us</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num" data-count="50">0+</div><div class="lbl">AI Projects</div></div>
+        <div><div class="num" data-count="30">0+</div><div class="lbl">Happy Clients</div></div>
+        <div><div class="num" data-count="10">0+</div><div class="lbl">AI Solutions</div></div>
+        <div><div class="num" data-count="99">0%</div><div class="lbl">Satisfaction</div></div>
+      </div>
+    </div>
+    <div class="orb-wrap">
+      <svg viewBox="0 0 520 520" class="orb-core">
+        <defs>
+          <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3e7bfa"/>
+            <stop offset="50%" stop-color="#8b5cf6"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <circle cx="260" cy="260" r="230" fill="url(#orbGlow)"/>
+        <g class="orb-ring" fill="none" stroke="rgba(255,255,255,0.12)">
+          <circle cx="260" cy="260" r="190" stroke-dasharray="1 8" stroke-width="1.5"/>
+        </g>
+        <g class="orb-ring rev" fill="none" stroke="rgba(255,255,255,0.1)">
+          <circle cx="260" cy="260" r="150" stroke-dasharray="2 10" stroke-width="1.5"/>
+        </g>
+        <g stroke="url(#lineGrad)" stroke-width="1" fill="none" opacity="0.75">
+          <path class="orb-line" d="M260 100 L370 190 L410 300 L330 400 L200 410 L110 320 L130 200 Z"/>
+          <path class="orb-line" d="M260 100 L200 410"/>
+          <path class="orb-line" d="M370 190 L110 320"/>
+          <path class="orb-line" d="M410 300 L130 200"/>
+        </g>
+        <circle class="orb-node" cx="260" cy="100" r="4" fill="#22d3ee"/>
+        <circle class="orb-node d2" cx="370" cy="190" r="4" fill="#8b5cf6"/>
+        <circle class="orb-node d3" cx="410" cy="300" r="4" fill="#3e7bfa"/>
+        <circle class="orb-node d4" cx="330" cy="400" r="4" fill="#22d3ee"/>
+        <circle class="orb-node d5" cx="200" cy="410" r="4" fill="#8b5cf6"/>
+        <circle class="orb-node d6" cx="110" cy="320" r="4" fill="#3e7bfa"/>
+        <circle class="orb-node" cx="130" cy="200" r="4" fill="#22d3ee"/>
+        <circle cx="260" cy="260" r="34" fill="#04050a" stroke="url(#lineGrad)" stroke-width="1.5"/>
+        <circle cx="260" cy="260" r="10" fill="url(#lineGrad)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AI SOLUTIONS ================= -->
+<section id="solutions">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What we build</div>
+      <h2>AI solutions engineered for <span class="grad-text">real business impact</span></h2>
+      <p>From conversational AI to autonomous agents, we design and ship intelligent systems that plug directly into how your business already runs.</p>
+    </div>
+    <div class="solutions-grid">
+      <div class="glass-card sol-card reveal">
+        <div class="sol-icon"><i class="fa-solid fa-comments"></i></div>
+        <h3>AI Chatbots</h3>
+        <p>Conversational AI that never clocks out.</p>
+        <ul><li>Intelligent customer support</li><li>24/7 automated conversations</li></ul>
+      </div>
+      <div class="glass-card sol-card reveal">
+        <div class="sol-icon"><i class="fa-solid fa-gears"></i></div>
+        <h3>AI Automation</h3>
+        <p>Systems that handle the repetitive work.</p>
+        <ul><li>Automate repetitive business tasks</li><li>Save time and reduce operational costs</li></ul>
+      </div>
+      <div class="glass-card sol-card reveal">
+        <div class="sol-icon"><i class="fa-solid fa-robot"></i></div>
+        <h3>AI Agents</h3>
+        <p>Autonomous workers embedded in your workflow.</p>
+        <ul><li>Smart AI agents for business workflows</li><li>Autonomous task execution</li></ul>
+      </div>
+      <div class="glass-card sol-card reveal">
+        <div class="sol-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>Generative AI</h3>
+        <p>Content and solutions generated on demand.</p>
+        <ul><li>AI content generation</li><li>Text, image and business solutions</li></ul>
+      </div>
+      <div class="glass-card sol-card reveal">
+        <div class="sol-icon"><i class="fa-solid fa-code"></i></div>
+        <h3>AI Web Development</h3>
+        <p>Websites built with intelligence baked in.</p>
+        <ul><li>Modern AI-powered websites</li><li>Smart user experiences</li></ul>
+      </div>
+      <div class="glass-card sol-card reveal">
+        <div class="sol-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Business Intelligence</h3>
+        <p>Decisions backed by real-time data.</p>
+        <ul><li>AI-powered analytics</li><li>Data-driven business decisions</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why ProxiQ Tech AI</div>
+      <h2>Built for speed, security and <span class="grad-text">scale</span></h2>
+    </div>
+    <div class="feat-grid">
+      <div class="glass-card feat-card reveal">
+        <div class="feat-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div><h4>Faster business processes</h4><p>Streamlined systems that cut turnaround time across every team.</p></div>
+      </div>
+      <div class="glass-card feat-card reveal">
+        <div class="feat-icon"><i class="fa-solid fa-robot"></i></div>
+        <div><h4>Intelligent automation</h4><p>Workflows that learn and adapt instead of running on rigid rules.</p></div>
+      </div>
+      <div class="glass-card feat-card reveal">
+        <div class="feat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div><h4>Secure technology</h4><p>Enterprise-grade security baked into every layer we ship.</p></div>
+      </div>
+      <div class="glass-card feat-card reveal">
+        <div class="feat-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+        <div><h4>Business growth</h4><p>Solutions designed around measurable outcomes, not vanity metrics.</p></div>
+      </div>
+      <div class="glass-card feat-card reveal">
+        <div class="feat-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <div><h4>Innovative AI solutions</h4><p>We stay ahead of the curve so your business doesn't have to.</p></div>
+      </div>
+      <div class="glass-card feat-card reveal">
+        <div class="feat-icon"><i class="fa-solid fa-globe"></i></div>
+        <div><h4>Scalable technology</h4><p>Architecture that grows cleanly from first launch to full scale.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECHNOLOGY STRIP ================= -->
+<div class="tech-strip">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:34px;">
+      <div class="eyebrow">Technology stack</div>
+      <h2 style="font-size:26px;">What powers ProxiQ Tech AI</h2>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-chip reveal"><i class="fa-solid fa-brain"></i>Artificial Intelligence</div>
+      <div class="tech-chip reveal"><i class="fa-solid fa-diagram-project"></i>Machine Learning</div>
+      <div class="tech-chip reveal"><i class="fa-solid fa-wand-magic-sparkles"></i>Generative AI</div>
+      <div class="tech-chip reveal"><i class="fa-solid fa-gears"></i>Automation</div>
+      <div class="tech-chip reveal"><i class="fa-solid fa-cloud"></i>Cloud Technology</div>
+      <div class="tech-chip reveal"><i class="fa-solid fa-chart-simple"></i>Data Analytics</div>
+      <div class="tech-chip reveal"><i class="fa-solid fa-plug"></i>APIs and Integrations</div>
+      <div class="tech-chip reveal"><i class="fa-solid fa-laptop-code"></i>Web and Software Dev</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= INDUSTRIES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Industries we serve</div>
+      <h2>AI solutions across <span class="grad-text">every sector</span></h2>
+    </div>
+    <div class="industries-grid">
+      <div class="glass-card ind-card reveal"><i class="fa-solid fa-bag-shopping"></i><h4>Retail</h4></div>
+      <div class="glass-card ind-card reveal"><i class="fa-solid fa-heart-pulse"></i><h4>Healthcare</h4></div>
+      <div class="glass-card ind-card reveal"><i class="fa-solid fa-graduation-cap"></i><h4>Education</h4></div>
+      <div class="glass-card ind-card reveal"><i class="fa-solid fa-sack-dollar"></i><h4>Finance</h4></div>
+      <div class="glass-card ind-card reveal"><i class="fa-solid fa-cart-shopping"></i><h4>E-commerce</h4></div>
+      <div class="glass-card ind-card reveal"><i class="fa-solid fa-building"></i><h4>Real Estate</h4></div>
+      <div class="glass-card ind-card reveal"><i class="fa-solid fa-industry"></i><h4>Manufacturing</h4></div>
+      <div class="glass-card ind-card reveal"><i class="fa-solid fa-rocket"></i><h4>Startups</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Featured projects</div>
+      <h2>Recent work from <span class="grad-text">our AI lab</span></h2>
+      <p>A selection of AI systems and platforms we've designed, built and shipped for clients.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="glass-card proj-card reveal">
+        <div class="proj-media"><i class="fa-solid fa-comments"></i></div>
+        <div class="proj-body">
+          <span class="proj-tag">Retail</span>
+          <h3>Aria Support Bot</h3>
+          <p>A multilingual AI chatbot handling 40k+ conversations a month for an online retailer.</p>
+          <div class="proj-stack"><span>NLP</span><span>LLM API</span><span>React</span></div>
+          <a href="#contact" class="proj-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="glass-card proj-card reveal">
+        <div class="proj-media"><i class="fa-solid fa-diagram-project"></i></div>
+        <div class="proj-body">
+          <span class="proj-tag">Finance</span>
+          <h3>Ledger Flow Agent</h3>
+          <p>An autonomous AI agent that reconciles invoices and flags anomalies before they escalate.</p>
+          <div class="proj-stack"><span>AI Agents</span><span>Python</span><span>APIs</span></div>
+          <a href="#contact" class="proj-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="glass-card proj-card reveal">
+        <div class="proj-media"><i class="fa-solid fa-chart-simple"></i></div>
+        <div class="proj-body">
+          <span class="proj-tag">Healthcare</span>
+          <h3>Pulse Analytics Suite</h3>
+          <p>A BI dashboard turning patient-flow data into daily operational decisions for clinics.</p>
+          <div class="proj-stack"><span>BI</span><span>Data Pipelines</span><span>Cloud</span></div>
+          <a href="#contact" class="proj-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="glass-card proj-card reveal">
+        <div class="proj-media"><i class="fa-solid fa-house-signal"></i></div>
+        <div class="proj-body">
+          <span class="proj-tag">Real Estate</span>
+          <h3>Nestlist AI Site</h3>
+          <p>An AI-powered property platform with smart search and generated listing copy.</p>
+          <div class="proj-stack"><span>Generative AI</span><span>Next.js</span><span>Automation</span></div>
+          <a href="#contact" class="proj-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="glass-card proj-card reveal">
+        <div class="proj-media"><i class="fa-solid fa-cart-shopping"></i></div>
+        <div class="proj-body">
+          <span class="proj-tag">E-commerce</span>
+          <h3>Cartwise Recommender</h3>
+          <p>A recommendation engine that lifted average order value by 22 percent in three months.</p>
+          <div class="proj-stack"><span>ML</span><span>Automation</span><span>Analytics</span></div>
+          <a href="#contact" class="proj-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="glass-card proj-card reveal">
+        <div class="proj-media"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="proj-body">
+          <span class="proj-tag">Education</span>
+          <h3>Tutor Grid</h3>
+          <p>An AI tutoring agent offering adaptive lesson paths for a remote learning platform.</p>
+          <div class="proj-stack"><span>AI Agents</span><span>LLM API</span><span>Web App</span></div>
+          <a href="#contact" class="proj-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Pricing</div>
+      <h2>Plans that scale with <span class="grad-text">your business</span></h2>
+      <p>Start where you are, upgrade as your AI needs grow.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="glass-card price-card reveal">
+        <h3>Starter</h3>
+        <div class="price-amt">$499<span>/mo</span></div>
+        <p class="price-desc">For businesses taking their first step into AI.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i>AI consultation</li>
+          <li><i class="fa-solid fa-check"></i>Basic automation</li>
+          <li><i class="fa-solid fa-check"></i>AI chatbot</li>
+          <li><i class="fa-solid fa-check"></i>Email support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block">Get Started</a>
+      </div>
+      <div class="glass-card price-card featured reveal">
+        <span class="price-badge">Most popular</span>
+        <h3>Business</h3>
+        <div class="price-amt">$1,499<span>/mo</span></div>
+        <p class="price-desc">For growing teams automating across departments.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i>Advanced AI automation</li>
+          <li><i class="fa-solid fa-check"></i>Custom AI chatbot</li>
+          <li><i class="fa-solid fa-check"></i>AI integrations</li>
+          <li><i class="fa-solid fa-check"></i>Analytics dashboard</li>
+          <li><i class="fa-solid fa-check"></i>Priority support</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-block">Get Started</a>
+      </div>
+      <div class="glass-card price-card reveal">
+        <h3>Enterprise</h3>
+        <div class="price-amt">Custom</div>
+        <p class="price-desc">For organizations building AI into their core systems.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i>Custom AI solutions</li>
+          <li><i class="fa-solid fa-check"></i>AI agents</li>
+          <li><i class="fa-solid fa-check"></i>Advanced integrations</li>
+          <li><i class="fa-solid fa-check"></i>Dedicated support</li>
+          <li><i class="fa-solid fa-check"></i>Custom development</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<div class="stats-band">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="reveal"><div class="stat-num grad-text" data-count="50">0+</div><div class="stat-lbl">AI Projects</div></div>
+      <div class="reveal"><div class="stat-num grad-text" data-count="30">0+</div><div class="stat-lbl">Happy Clients</div></div>
+      <div class="reveal"><div class="stat-num grad-text" data-count="10">0+</div><div class="stat-lbl">AI Solutions</div></div>
+      <div class="reveal"><div class="stat-num grad-text" data-count="99">0%</div><div class="stat-lbl">Client Satisfaction</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Testimonials</div>
+      <h2>Trusted by teams building <span class="grad-text">with AI</span></h2>
+    </div>
+    <div class="testi-wrap glass-card reveal">
+      <div class="testi-slide active">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"ProxiQ Tech AI rebuilt our support workflow around a custom chatbot. Response times dropped and the team finally has room to focus on harder problems."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">JM</div>
+          <div><div class="testi-name">Jordan Mercer</div><div class="testi-role">COO, Northbridge Retail</div></div>
+        </div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The automation agents they built now handle a huge chunk of our invoice reconciliation. It's the kind of quiet efficiency that shows up directly on the balance sheet."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">AK</div>
+          <div><div class="testi-name">Anika Kapoor</div><div class="testi-role">Finance Director, Ledgerly</div></div>
+        </div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"We came in wanting a chatbot and left with a genuine AI strategy. The analytics dashboard alone changed how our leadership team makes decisions."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">DR</div>
+          <div><div class="testi-name">Daniel Reyes</div><div class="testi-role">Founder, Cartwise</div></div>
+        </div>
+      </div>
+      <div class="testi-nav">
+        <div class="testi-dot active" data-i="0"></div>
+        <div class="testi-dot" data-i="1"></div>
+        <div class="testi-dot" data-i="2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Let's build your <span class="grad-text">AI advantage</span></h2>
+      <p>Tell us about your project and our team will get back to you within one business day.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="glass-card contact-form reveal" id="contactForm">
+        <div class="form-row">
+          <div class="field"><label>Name</label><input type="text" placeholder="Your full name" required></div>
+          <div class="field"><label>Email</label><input type="email" placeholder="name@company.com" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Phone</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+          <div class="field"><label>Company</label><input type="text" placeholder="Company name"></div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Select service</label>
+            <select>
+              <option>AI Chatbots</option>
+              <option>AI Automation</option>
+              <option>AI Agents</option>
+              <option>Generative AI</option>
+              <option>AI Web Development</option>
+              <option>Business Intelligence</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Project budget</label>
+            <select>
+              <option>Under $5,000</option>
+              <option>$5,000 – $15,000</option>
+              <option>$15,000 – $50,000</option>
+              <option>$50,000+</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Message</label><textarea placeholder="Tell us about your project"></textarea></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send Inquiry</button>
+          <a href="https://wa.me/10000000000" target="_blank" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+        </div>
+      </form>
+      <div class="glass-card contact-info reveal">
+        <h3>Contact information</h3>
+        <div class="info-row">
+          <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div><h5>Email</h5><p>hello@proxiqtech.ai</p></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+          <div><h5>Phone</h5><p>+1 (000) 000-0000</p></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div><h5>Location</h5><p>San Francisco, CA</p></div>
+        </div>
+        <div class="social-row">
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4z" fill="#04050a"/></svg></span>
+          ProxiQ Tech AI
+        </a>
+        <p>Intelligent AI solutions, automation and next-generation technology for modern businesses.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <a href="#solutions">AI Chatbots</a>
+        <a href="#solutions">AI Automation</a>
+        <a href="#solutions">AI Agents</a>
+        <a href="#solutions">Generative AI</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ProxiQ Tech AI. All rights reserved.</span>
+      <span>Designed for businesses building with AI.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/10000000000" target="_blank" class="sticky-wa" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+// Header scroll state
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive:true });
+
+// Mobile menu
+const burgerBtn = document.getElementById('burgerBtn');
+const menuClose = document.getElementById('menuClose');
+const mobileMenu = document.getElementById('mobileMenu');
+const scrim = document.getElementById('scrim');
+function openMenu(){ mobileMenu.classList.add('open'); scrim.classList.add('open'); }
+function closeMenu(){ mobileMenu.classList.remove('open'); scrim.classList.remove('open'); }
+burgerBtn.addEventListener('click', openMenu);
+menuClose.addEventListener('click', closeMenu);
+scrim.addEventListener('click', closeMenu);
+document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', closeMenu));
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold:0.12 });
+revealEls.forEach(el => io.observe(el));
+
+// Animated counters
+const counters = document.querySelectorAll('[data-count]');
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.getAttribute('data-count'), 10);
+    const suffix = el.textContent.replace(/[0-9]/g,'');
+    let cur = 0;
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      cur = Math.round(target * eased);
+      el.textContent = cur + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    counterIO.unobserve(el);
+  });
+}, { threshold:0.5 });
+counters.forEach(c => counterIO.observe(c));
+
+// Testimonial slider
+const slides = document.querySelectorAll('.testi-slide');
+const dots = document.querySelectorAll('.testi-dot');
+let activeSlide = 0;
+function showSlide(i){
+  slides.forEach((s,idx) => s.classList.toggle('active', idx===i));
+  dots.forEach((d,idx) => d.classList.toggle('active', idx===i));
+  activeSlide = i;
+}
+dots.forEach(d => d.addEventListener('click', () => showSlide(parseInt(d.dataset.i,10))));
+setInterval(() => showSlide((activeSlide+1) % slides.length), 5500);
+
+// Contact form (demo only, no backend)
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const btn = this.querySelector('button[type="submit"]');
+  const original = btn.textContent;
+  btn.textContent = 'Inquiry sent';
+  setTimeout(() => { btn.textContent = original; this.reset(); }, 2400);
+});
+</script>
+</body>
+</html>
